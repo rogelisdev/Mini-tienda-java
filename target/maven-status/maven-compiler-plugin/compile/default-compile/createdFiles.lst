@@ -1,0 +1,5 @@
+domain/Electrodomestico.class
+service/MiniTiendaService.class
+domain/Producto.class
+domain/Alimento.class
+com/codeup/mini/tienda/MiniTienda.class
