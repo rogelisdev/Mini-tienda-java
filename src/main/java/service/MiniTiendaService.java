@@ -52,10 +52,9 @@ public class MiniTiendaService {
                 return;
             }
             
-            String onlyName = "^[a-zA-Z\\\\s]*$";
+            String onlyName = "^[a-zA-Zs]*$";
             if(!name.matches(onlyName)){
             JOptionPane.showMessageDialog(null, "No se permiten numeros solo letras.");
-            return;
             }
 
             if (mapeo.containsKey(name.toLowerCase())) {
@@ -180,6 +179,7 @@ public class MiniTiendaService {
                     productoPrecio = p;
                     break;
                 }
+                }
 
                 if (productoPrecio != null) {
                     mapeo.put(nombre, stockActual - cantidad);
@@ -194,14 +194,13 @@ public class MiniTiendaService {
                     //se muestra resultado de la compra realizada
                     String confirmacion = "Compra realizada \n"
                             + "Producto: " + productoPrecio.getNombre() + "\n"
-                            + "Cantidad" + cantidad + "\n"
+                            + "Cantidad: " + cantidad + "\n"
                             + "Precio unitario: " + String.format("%.2f", productoPrecio.getPrecio()) + "\n"
                             + "Subtotal: " + String.format("%.2f", subtotal) + "\n"
                             + "Cantidad restante: " + mapeo.get(nombreLower);
 
                     JOptionPane.showMessageDialog(null, confirmacion);
                 }
-            }
 
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -307,14 +306,18 @@ public class MiniTiendaService {
             return;
         }
 
-        StringBuilder ticket = new StringBuilder("Ticket final \n");
+        StringBuilder ticketCompra = new StringBuilder("Ticket final \n");
 
-        ticket.append("Compras realizadas \n");
+        ticketCompra.append("Compras realizadas \n");
+        
+        for(String item : ticket){
+        ticketCompra.append(" ").append(item).append("\n");
+        }
 
-        ticket.append("Total final: $").append(String.format("%.2f", totalCompra));
-        ticket.append("\n\n Gracias por su compra!");
+        ticketCompra.append("Total final: $").append(String.format("%.2f", totalCompra));
+        ticketCompra.append("\n\n Gracias por su compra!");
 
-        JOptionPane.showMessageDialog(null, ticket.toString());
+        JOptionPane.showMessageDialog(null, ticketCompra.toString());
 
     }
 
