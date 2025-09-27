@@ -2,6 +2,7 @@ package com.codeup;
 import com.codeup.database.DatabaseConnection;
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProductoRepositorio implements Repositorio<Productos>{
@@ -60,17 +61,73 @@ public void crear(Productos p) throws SQLException {
 
     @Override
     public List<Productos> listar() {
-        return List.of();
+    String sql = "SELECT * FROM productos";
+    List<Productos> productos = new ArrayList<>();
+
+    try(Connection conn = DatabaseConnection.getConnection();
+    PreparedStatement ps = conn.prepareStatement(sql);
+    ResultSet rs = ps.executeQuery();)
+    { while (rs.next()){
+        int id = rs.getInt("id_producto");
+        String nombre = rs.getString("nombre");
+        double precio = rs.getDouble("precio");
+        int cantidad = rs.getInt("cantidad");
+
+        Productos producto = new Productos(nombre, precio, cantidad);
+
+        producto.setId(id);
+
+        productos.add(producto);
+    }
+
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+        return productos;
     }
 
     @Override
     public void actualizar(Productos productos) {
-
+    String sql = "UPDATE productos SET nombre = ?, precio = ?, cantidad = ? WHERE id_producto = ?";
+    try (Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql);
+    ){
+        ps.setString(1, productos.getNombre());
+        ps.setDouble(2, productos.getPrecio());
+        ps.setInt(3, productos.getCantidad());
+        ps.setInt(4, productos.getId());
+        
+        int fila = ps.executeUpdate();
+        
+        if(fila > 0 ){
+            System.out.println("Producto actualizado satisfactoriamente.");
+        }
+        
+        
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
+    
     }
 
     @Override
     public void eliminar(int id) {
-
+    String sql = "DELETE FROM productos WHERE id_producto = ?";
+    try( Connection conn = DatabaseConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql);
+            ){
+        
+        ps.setInt(1, id);
+        
+        int fila = ps.executeUpdate();
+        
+        if(fila > 0){
+            System.out.println("Producto eliminado correctamente.");
+        }
+        
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    }
     }
 
 
