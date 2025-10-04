@@ -1,5 +1,6 @@
-package com.codeup.database;
+package com.codeup.dao;
 
+import com.codeup.database.DBConnection;
 import com.codeup.domain.Usuarios;
 
 import java.sql.Connection;
@@ -55,7 +56,7 @@ public class UsuariosDAO {
         return null;
     }
 
-    public List<Usuarios> ListarUsuarios() {
+    public List<Usuarios> listarUsuarios() {
         String sql = "SELECT * FROM usuarios";
         List<Usuarios> array = new ArrayList<>();
         try (Connection conn = DBConnection.getConnection();
@@ -80,7 +81,7 @@ public class UsuariosDAO {
 
     }
 
-    public boolean ActualizarUsuario(Usuarios user){
+    public boolean actualizarUsuario(Usuarios user){
         String sql = "UPDATE usuarios SET nombre = ?, email = ?, telefono = ? WHERE id = ?";
         try(Connection conn = DBConnection.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);){
@@ -103,7 +104,7 @@ public class UsuariosDAO {
         return false;
     }
 
-    public void EliminarUsuario(int id){
+    public void eliminarUsuario(int id){
         String sql = "DELETE FROM usuarios WHERE id = ?";
         try(Connection conn = DBConnection.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);

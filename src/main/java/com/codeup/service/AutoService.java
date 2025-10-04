@@ -1,56 +1,102 @@
 package com.codeup.service;
 
-import com.codeup.database.AutoDAO;
+import com.codeup.dao.AutoDAO;
 import com.codeup.domain.Auto;
 
 import javax.swing.*;
+import java.util.List;
 
 public class AutoService {
 
-    /*-------------- AGREGAR AUTO ------- verificar si agrega automaticamente o se tiene que escribir
+    public void crearTipoAuto() {
+        AutoDAO service = new AutoDAO();
 
-    AutoDAO auto = new AutoDAO();
-
-    Auto add = new Auto("AUTO", "MUSTANG", "2007", "36SDC1", false);
-
-        auto.crearAuto(add);*/
+        String regex = "[^A-Za-z]";
 
 
+        String tipo = JOptionPane.showInputDialog("Ingrese tipo: ");
+        if (tipo.equals("AUTO".toLowerCase())) {
+            JOptionPane.showMessageDialog(null, "Auto ingresado correctamente");
+        } else {
+            JOptionPane.showMessageDialog(null, "Ingrese solo de tipo: AUTO");
+            return;
+        }
 
 
-    /* ------------BUSCAR POR ID pero arreglar conversion de nombre -----------------
+        String marca = JOptionPane.showInputDialog("Ingrese marca: ");
+        if (marca == null || marca.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "La marca no puede estar vacia");
+            return;
+        }
+        if (marca.matches(regex)) {
+            JOptionPane.showMessageDialog(null, "No se permiten numeros ni simbolos.");
+            return;
+        }
 
-    AutoDAO service = new AutoDAO();
+        String modelo = JOptionPane.showInputDialog("Ingrese nro modelo: ");
+        if (modelo == null || modelo.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "El nro de modelo no puede estar vacio");
+            return;
+        }
 
-    Integer id = Integer.parseInt(JOptionPane.showInputDialog("Ingrese ID: "));
-        if(id <= 0 ){
-        throw new IllegalArgumentException("ERROR: ID no puede ser igual o menor a 0");
+        String placa = JOptionPane.showInputDialog("Ingrese nro placa: ");
+        if (placa == null || placa.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "El nro de placa no puede estar vacio");
+            return;
+        }
+
+        Auto auto = new Auto(tipo, marca, modelo, placa);
+
+        service.crearAuto(auto);
+
     }
 
-    Auto filtar = service.buscarAuto(id);
+    public void buscarAutosPorID() {
+        AutoDAO service = new AutoDAO();
 
-        JOptionPane.showMessageDialog(null, "Producto encontrado: " + filtar.getTipo() +  " " + filtar.getMarca() + " " + filtar.getModelo() + " " + filtar.getPlaca() + " " + filtar.isDisponible());
-*/
+        int id = Integer.parseInt(JOptionPane.showInputDialog("Ingrese id: "));
+        if (id < 0) {
+            JOptionPane.showMessageDialog(null, "El id no puede 0");
+        }
 
 
-    /* ----------LISTAR AUTOS por autos y sus ids ---------
+        Auto filtrar = service.buscarAuto(id);
 
-    AutoDAO service = new AutoDAO();
+
+        if (filtrar != null) {
+            JOptionPane.showMessageDialog(null, "AUTO ENCONTRADO: \n\n"
+                    + " marca: " + filtrar.getMarca() + "\n"
+                    + " modelo: " + filtrar.getModelo() + "\n"
+                    + " placa: " + filtrar.getPlaca() + "\n"
+                    + " disponibilidad: " + filtrar.isDisponible());
+
+        } else {
+            JOptionPane.showMessageDialog(null, "El id ingresado no coincide con el auto, intente denuevo");
+        }
+
+    }
+
+    public void listarAutos(){
+
+        AutoDAO service = new AutoDAO();
         List<Auto> autos = service.listarAutos();
 
         StringBuilder sb = new StringBuilder();
-        sb.append("----------AUTOS----------\n\n");
+        sb.append("---------------------------------------------------AUTOS---------------------------------------------------\n\n");
         for (int i = 0; i < autos.size(); i++) {
             sb.append(autos.get(i)).append("\n\n");
         }
 
         JOptionPane.showMessageDialog(null, sb.toString());
-    */
 
-    /* ---------- ACTUALIZAR POR ID ------------------
-      AutoDAO service = new AutoDAO();
+    }
+
+    public void actualizarAuto(){
+        AutoDAO service = new AutoDAO();
 
         try {
+            listarAutos();
+
             Integer id = Integer.parseInt(JOptionPane.showInputDialog("Ingrese id para actualizar: "));
             Auto auto = service.buscarAuto(id);
 
@@ -70,8 +116,21 @@ public class AutoService {
             throw new RuntimeException(e);
         }
 
+        listarAutos();
+
     }
-    * */
+
+    public void eliminarAuto(){
+        AutoDAO service = new AutoDAO();
+        listarAutos();
+
+        Integer id = Integer.parseInt(JOptionPane.showInputDialog("Ingrese ID para eliminar del sistema: "));
+
+        service.eliminarAuto(id);
+
+        listarAutos();
+    }
+
 
 
 }

@@ -1,4 +1,5 @@
-package com.codeup.database;
+package com.codeup.dao;
+import com.codeup.database.DBConnection;
 import com.codeup.domain.Auto;
 
 import java.sql.Connection;
@@ -46,9 +47,9 @@ public class AutoDAO {
                     String marca = rs.getString("marca");
                     String modelo = rs.getString("modelo");
                     String placa = rs.getString("placa");
-                    boolean disponible = rs.getBoolean("disponible");
 
-                    auto = new Auto(tipo, marca, modelo, placa, disponible);
+
+                    auto = new Auto(tipo, marca, modelo, placa);
                     auto.setId(rs.getInt("id"));
                     
                     return auto;
@@ -75,8 +76,9 @@ public class AutoDAO {
                 String placa = rs.getString("placa");
                 boolean disponible = rs.getBoolean("disponible");
 
-                Auto auto = new Auto(tipo, marca, modelo, placa, disponible);
+                Auto auto = new Auto(tipo, marca, modelo, placa);
                 auto.setId(id);
+                auto.setDisponible(disponible);
 
                 array.add(auto);
 
@@ -109,4 +111,23 @@ public class AutoDAO {
         }
         return false;
     }
+
+    public void eliminarAuto(int id){
+        String sql = "DELETE FROM vehiculos WHERE tipo IN ('AUTO') AND id = ?";
+        try(Connection conn = DBConnection.getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql);){
+
+            ps.setInt(1, id);
+
+            int fila = ps.executeUpdate();
+            if(fila > 0){
+                System.out.println("Auto eliminado correctamente");
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
 }

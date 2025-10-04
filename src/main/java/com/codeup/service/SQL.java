@@ -35,7 +35,7 @@ CREATE TABLE alquileres (
   create_at TIMESTAMP,
   update_at TIMESTAMP
 );
-
+0
 SELECT * FROM usuarios;
 SELECT * FROM vehiculos;
 SELECT * FROM alquileres;

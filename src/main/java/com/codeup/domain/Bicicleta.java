@@ -2,16 +2,31 @@ package com.codeup.domain;
 
 public class Bicicleta implements Vehiculos{
 
+    private int id;
+    private String tipo;
     private String marca;
     private String modelo;
     private String placa;
     private boolean disponible;
 
-    public Bicicleta(String marca, String modelo, String placa, boolean disponible) {
+    public Bicicleta(String tipo, String marca, String modelo, String placa) {
+        this.tipo = tipo;
         this.disponible = disponible;
         this.placa = placa;
         this.modelo = modelo;
         this.marca = marca;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
     }
 
     public String getMarca() {
@@ -44,6 +59,11 @@ public class Bicicleta implements Vehiculos{
 
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
+    }
+
+    public String toString(){
+
+        return "ID: " + this.id + " Tipo: " + this.tipo + " Marca: " + this.marca + " Modelo: " + this.modelo + " Placa: " + this.placa + " Disponible: " + this.disponible ;
     }
 
     @Override

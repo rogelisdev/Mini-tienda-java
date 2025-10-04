@@ -8,11 +8,10 @@ public class Auto implements Vehiculos{
     private String placa;
     private boolean disponible;
 
-    public Auto(String tipo, String marca, String modelo, String placa, boolean disponible) {
+    public Auto(String tipo, String marca, String modelo, String placa) {
        this.tipo = tipo;
         this.modelo = modelo;
         this.placa = placa;
-        this.disponible = disponible;
         this.marca = marca;
     }
 
@@ -58,7 +57,7 @@ public class Auto implements Vehiculos{
 
     public String toString(){
 
-        return "ID: " + this.id + " Tipo: " + this.tipo + " Marca: " + this.marca + " Modelo: " + this.modelo + " Placa: " + this.placa + " Disponible: " + this.disponible;
+        return "ID: " + this.id + " Tipo: " + this.tipo + " Marca: " + this.marca + " Modelo: " + this.modelo + " Placa: " + this.placa + " Disponible: " + this.disponible ;
     }
 
     @Override
