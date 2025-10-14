@@ -12,5 +12,4 @@ public interface ProductDAO {
     boolean updateProduct(Product product);
     void deleteProduct(int id);
 
-    Product find(Connection conn, String codeProduct);
 }
